@@ -304,6 +304,12 @@
     padding: var(--space-2);
   }
 
+  /* a phone has no room for both: the sign-up page links to the login, and the shop's name and
+     the cart stay in view */
+  .header-actions .btn-secondary {
+    display: none;
+  }
+
   .welcome-banner {
     padding: var(--space-3) var(--space-4);
   }
