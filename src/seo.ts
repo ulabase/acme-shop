@@ -14,7 +14,9 @@
  * is what turns a result into one with a price and an availability under it.
  */
 
-const SITE = 'Ulabase Shop';
+import { environment } from './environments/environment';
+
+const SITE = environment.shopName;
 
 function meta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(selector);

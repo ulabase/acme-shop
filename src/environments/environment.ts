@@ -12,6 +12,12 @@ export const environment = {
   apiUrl: viteEnv?.VITE_API_URL ?? '',
 
   /**
+   * The name of the shop, in the header and in the page titles. VITE_SHOP_NAME names yours
+   * (`VITE_SHOP_NAME="Acme Shop" npm run build`, or a line in the .env file of the mode).
+   */
+  shopName: viteEnv?.VITE_SHOP_NAME || 'Ulabase Shop',
+
+  /**
    * Collection names are configured per service
    * (`stripeConfig.products.catalog-collection` / `.orders-collection`), and the
    * interceptors match on the *configured* name — so the HTTP path really does

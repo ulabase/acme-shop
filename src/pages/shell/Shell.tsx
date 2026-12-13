@@ -4,6 +4,7 @@ import { useAuth, useCart } from '@ulabase/kit-react';
 import { isJustSignedUp, setJustSignedUp } from '../../just-signed-up';
 import { usePayments } from '@ulabase/kit-react';
 import './Shell.css';
+import { environment } from '../../environments/environment';
 
 const STORAGE_KEY = 'rh-theme';
 
@@ -183,7 +184,7 @@ export default function Shell() {
         )}
 
         <header className="header">
-          <Link to="/" className="logo">Ulabase</Link>
+          <Link to="/" className="logo">{environment.shopName}</Link>
 
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Shop</NavLink>
