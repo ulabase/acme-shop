@@ -1,10 +1,12 @@
-# Ulabase Starter — Ecommerce
+# Acme Shop: the Ulabase ecommerce template
 
 [![CLA assistant](https://cla-assistant.io/readme/badge/ulabase/starter-ecommerce)](https://cla-assistant.io/ulabase/starter-ecommerce)
 
 A real online shop: product catalogue, cart, card payments through Stripe, and orders you can
 look up afterwards. People can buy without creating an account, and the ones who do get sign-up,
 login, password reset and teams.
+
+**Try it live: [acme-shop.ulabase.net](https://acme-shop.ulabase.net)**, the demo of this template.
 
 It is a React app plus a [Ulabase](https://ulabase.com) service. There is no
 server of yours to write, deploy or pay for.
