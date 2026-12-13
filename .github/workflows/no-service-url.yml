@@ -3,7 +3,7 @@
 # `ulabase setup` writes the URL of the service it set up into the environment file, which is what
 # a developer wants in their own copy and commits when they publish their app. Here, in the starter
 # every clone starts from, it must stay empty: a URL committed to main would be the service every
-# new clone talks to. The check runs only in ulabase/starter-ecommerce: a fork or a copy pushed elsewhere has another
+# new clone talks to. The check runs only in ulabase/acme-shop: a fork or a copy pushed elsewhere has another
 # name, and the job is skipped there.
 name: No service URL
 
@@ -15,7 +15,7 @@ on:
 
 jobs:
   check:
-    if: github.repository == 'ulabase/starter-ecommerce'
+    if: github.repository == 'ulabase/acme-shop'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,3 +29,13 @@ jobs:
             exit 1
           fi
           echo "No service URL in src/environments."
+      - name: no ulabase.json
+        # the command writes it, with the ids of the services of each environment, while the
+        # template is tested: in the template every clone starts from, it must not exist
+        run: |
+          if [ -e ulabase.json ]; then
+            echo "ulabase.json is committed: it names the services of our own environments."
+            echo "Remove it before merging into main."
+            exit 1
+          fi
+          echo "No ulabase.json."
