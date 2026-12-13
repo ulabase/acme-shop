@@ -20,7 +20,7 @@ later, a free [Stripe](https://stripe.com) account.
 
 ```bash
 npx ulabase login --new-token
-npx ulabase app new --name my-app --starter ecommerce
+npx ulabase app new --name my-app --from acme-shop
 cd my-app
 npm run dev
 ```
@@ -36,8 +36,8 @@ The steps below do the same by hand.
 ### 1. Clone it
 
 ```bash
-git clone https://github.com/ulabase/starter-ecommerce.git
-cd starter-ecommerce
+git clone https://github.com/ulabase/acme-shop.git
+cd acme-shop
 npm install
 ```
 
