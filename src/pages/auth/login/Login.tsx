@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '@ulabase/kit-react';
+import { useAuth, takeReturnUrl } from '@ulabase/kit-react';
 import { safeNext } from '../../../safe-next';
 import { environment } from '../../../environments/environment';
 import { OAuthButtons } from '../oauth-buttons/OAuthButtons';
@@ -40,7 +40,8 @@ export default function Login() {
     try {
       await auth.login(email, password);
       // Back where they were asked to sign in from — the checkout, usually.
-      navigate(safeNext(searchParams));
+      // ?next= first (the cart's link), else the page a guard turned away, else the shop
+      navigate(safeNext(searchParams, takeReturnUrl() ?? '/'));
     } catch (err: unknown) {
       setLoading(false);
       const e = err as { status?: number; message?: string };
